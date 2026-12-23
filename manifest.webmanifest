@@ -1,0 +1,11 @@
+{
+  "name": "CleanUp Pro",
+  "short_name": "CleanUp Pro",
+  "description": "Análise inteligente dos seus arquivos.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1118",
+  "theme_color": "#0b1118",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

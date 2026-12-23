@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1118">
+  <meta name="description" content="CleanUp Pro — análise inteligente dos seus arquivos.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>CleanUp Pro</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="CleanUp Pro início">
+        <span class="brand-mark">✦</span><span>CleanUp <b>Pro</b></span>
+      </a>
+      <button class="avatar" aria-label="Menu">P</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="pulse"></span> CENTRAL DE ARMAZENAMENTO</div>
+        <h1>Mais espaço.<br><em>Mais tranquilidade.</em></h1>
+        <p>Descubra o que está ocupando espaço e organize seus arquivos com segurança.</p>
+        <div class="hero-actions">
+          <button class="primary" id="pickHero">Começar análise <span>↗</span></button>
+          <span class="privacy"><span>⌑</span> Seus arquivos ficam no dispositivo</span>
+        </div>
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Resumo da análise">
+        <article class="stat-card main-stat">
+          <div class="stat-head"><span>ARQUIVOS ANALISADOS</span><span class="stat-icon">⌗</span></div>
+          <div class="stat-number" id="fileCount">0</div>
+          <div class="stat-foot">Selecione arquivos para começar</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-head"><span>ESPAÇO SELECIONADO</span><span class="stat-icon green">◈</span></div>
+          <div class="stat-number" id="totalSize">0 <small>MB</small></div>
+          <div class="stat-foot">Tamanho dos arquivos importados</div>
+        </article>
+      </section>
+
+      <section class="section-heading">
+        <div><div class="eyebrow muted">FERRAMENTAS</div><h2>O que vamos organizar?</h2></div>
+        <span class="step-tag">01 / 03</span>
+      </section>
+
+      <section class="tools-grid">
+        <button class="tool-card" id="pickPhotos">
+          <span class="tool-icon violet">▧</span><span class="tool-title">Fotos e vídeos</span>
+          <span class="tool-desc">Importe mídias para analisar</span><span class="tool-arrow">↗</span>
+        </button>
+        <button class="tool-card" id="pickFiles">
+          <span class="tool-icon mint">⌁</span><span class="tool-title">Arquivos grandes</span>
+          <span class="tool-desc">Encontre os maiores itens</span><span class="tool-arrow">↗</span>
+        </button>
+        <button class="tool-card" id="showDuplicates">
+          <span class="tool-icon amber">⧉</span><span class="tool-title">Duplicados</span>
+          <span class="tool-desc">Compare arquivos repetidos</span><span class="tool-arrow">↗</span>
+        </button>
+        <button class="tool-card" id="whatsappInfo">
+          <span class="tool-icon blue">◉</span><span class="tool-title">WhatsApp</span>
+          <span class="tool-desc">Atalho para limpeza segura</span><span class="tool-arrow">↗</span>
+        </button>
+      </section>
+
+      <section class="results-section" id="results">
+        <div class="section-heading result-heading">
+          <div><div class="eyebrow muted">ANÁLISE LOCAL</div><h2>Seus arquivos</h2></div>
+          <span class="count-pill" id="resultCount">0 itens</span>
+        </div>
+        <div class="filter-row">
+          <button class="filter active" data-filter="all">Todos</button>
+          <button class="filter" data-filter="large">Maiores</button>
+          <button class="filter" data-filter="duplicate">Duplicados</button>
+        </div>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-symbol">✧</div><h3>Seu espaço começa aqui</h3>
+          <p>Selecione fotos, vídeos ou documentos. Vamos analisar tudo localmente.</p>
+          <button class="secondary" id="pickEmpty">Selecionar arquivos</button>
+        </div>
+        <div class="file-list" id="fileList"></div>
+      </section>
+
+      <section class="whatsapp-card">
+        <div class="wa-icon">◉</div>
+        <div class="wa-copy"><span class="eyebrow">DICA RÁPIDA</span><h3>O WhatsApp está pesado?</h3>
+          <p>Abra o gerenciamento de armazenamento do próprio WhatsApp para revisar vídeos e conversas grandes.</p>
+          <button class="text-button" id="waGuide">Ver como fazer <span>→</span></button>
+        </div>
+      </section>
+      <footer>CleanUp Pro <span>•</span> Análise privada no seu dispositivo</footer>
+    </main>
+  </div>
+
+  <input id="mediaInput" type="file" accept="image/*,video/*" multiple hidden>
+  <input id="fileInput" type="file" multiple hidden>
+  <div class="toast" id="toast" role="status"></div>
+
+  <dialog id="guideDialog">
+    <button class="dialog-close" id="closeDialog" aria-label="Fechar">×</button>
+    <div class="dialog-icon">◉</div><div class="eyebrow muted">LIMPEZA DO WHATSAPP</div>
+    <h2>Libere espaço com segurança</h2>
+    <ol>
+      <li>Abra o <b>WhatsApp</b> no iPhone.</li>
+      <li>Toque em <b>Configurações → Armazenamento e dados</b>.</li>
+      <li>Entre em <b>Gerenciar armazenamento</b>.</li>
+      <li>Revise vídeos grandes e mídias encaminhadas.</li>
+      <li>Confira cada item antes de apagar.</li>
+    </ol>
+    <p class="dialog-note">O iOS não permite que o CleanUp Pro acesse ou apague diretamente os dados internos do WhatsApp.</p>
+    <button class="primary full" id="doneDialog">Entendi</button>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
