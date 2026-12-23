@@ -2,10 +2,13 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b1118">
   <meta name="description" content="CleanUp Pro — análise inteligente dos seus arquivos.">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="CleanUp Pro">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <title>CleanUp Pro</title>
@@ -13,10 +16,9 @@
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="CleanUp Pro início">
+      <a class="brand" href="./" aria-label="CleanUp Pro início">
         <span class="brand-mark">✦</span><span>CleanUp <b>Pro</b></span>
       </a>
-      <button class="avatar" aria-label="Menu">P</button>
     </header>
 
     <main>
@@ -46,7 +48,6 @@
 
       <section class="section-heading">
         <div><div class="eyebrow muted">FERRAMENTAS</div><h2>O que vamos organizar?</h2></div>
-        <span class="step-tag">01 / 03</span>
       </section>
 
       <section class="tools-grid">
@@ -71,16 +72,18 @@
       <section class="results-section" id="results">
         <div class="section-heading result-heading">
           <div><div class="eyebrow muted">ANÁLISE LOCAL</div><h2>Seus arquivos</h2></div>
-          <span class="count-pill" id="resultCount">0 itens</span>
+          <span class="count-pill" id="resultCount" aria-live="polite">0 itens</span>
         </div>
         <div class="filter-row">
           <button class="filter active" data-filter="all">Todos</button>
           <button class="filter" data-filter="large">Maiores</button>
           <button class="filter" data-filter="duplicate">Duplicados</button>
+          <button class="filter clear" id="clearAll" hidden>Limpar lista</button>
         </div>
+        <p class="progress" id="progress" role="status" hidden></p>
         <div class="empty-state" id="emptyState">
-          <div class="empty-symbol">✧</div><h3>Seu espaço começa aqui</h3>
-          <p>Selecione fotos, vídeos ou documentos. Vamos analisar tudo localmente.</p>
+          <div class="empty-symbol">✧</div><h3 id="emptyTitle">Seu espaço começa aqui</h3>
+          <p id="emptyText">Selecione fotos, vídeos ou documentos. Vamos analisar tudo localmente.</p>
           <button class="secondary" id="pickEmpty">Selecionar arquivos</button>
         </div>
         <div class="file-list" id="fileList"></div>
@@ -101,10 +104,10 @@
   <input id="fileInput" type="file" multiple hidden>
   <div class="toast" id="toast" role="status"></div>
 
-  <dialog id="guideDialog">
+  <dialog id="guideDialog" aria-labelledby="guideTitle">
     <button class="dialog-close" id="closeDialog" aria-label="Fechar">×</button>
     <div class="dialog-icon">◉</div><div class="eyebrow muted">LIMPEZA DO WHATSAPP</div>
-    <h2>Libere espaço com segurança</h2>
+    <h2 id="guideTitle">Libere espaço com segurança</h2>
     <ol>
       <li>Abra o <b>WhatsApp</b> no iPhone.</li>
       <li>Toque em <b>Configurações → Armazenamento e dados</b>.</li>
